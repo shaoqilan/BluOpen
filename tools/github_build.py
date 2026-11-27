@@ -10,6 +10,7 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
+import urllib.parse
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,13 +36,24 @@ def credential():
 TOKEN = None
 
 
+class ArtifactRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """GitHub 产物跳转到签名存储地址时，不向另一主机转发 GitHub 令牌。"""
+
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        redirected = super().redirect_request(request, response, code, message, headers, new_url)
+        if redirected is not None and urllib.parse.urlparse(request.full_url).hostname != urllib.parse.urlparse(new_url).hostname:
+            redirected.remove_header('Authorization')
+        return redirected
+
+
 def api(path, payload=None, raw=False):
     request = urllib.request.Request('https://api.github.com/repos/' + REPO + '/' + path,
         data=None if payload is None else json.dumps(payload).encode(),
         headers={'Authorization': 'Bearer ' + TOKEN, 'Accept': 'application/vnd.github+json',
                  'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'BluOpen-build-helper',
                  'Content-Type': 'application/json'})
-    with urllib.request.urlopen(request, timeout=60) as response:
+    opener = urllib.request.build_opener(ArtifactRedirectHandler())
+    with opener.open(request, timeout=60) as response:
         content = response.read()
     if raw: return content
     return json.loads(content) if content else {}

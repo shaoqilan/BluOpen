@@ -1,0 +1,74 @@
+name: Package BluOpen IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bluopen-package
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project structure
+        run: python3 tools/validate_project.py
+      - name: Select iPhone simulator
+        run: |
+          xcrun simctl list devices available --json > "$RUNNER_TEMP/devices.json"
+          python3 - <<'PY'
+          import json, os
+          with open(os.environ['RUNNER_TEMP'] + '/devices.json') as f:
+              devices = json.load(f)['devices']
+          phone = next(d for runtime, group in devices.items() if 'iOS' in runtime
+                       for d in group if d['name'].startswith('iPhone') and d['isAvailable'])
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write('SIMULATOR_ID=' + phone['udid'] + '\n')
+          PY
+      - name: Run protocol tests
+        run: |
+          set -o pipefail
+          xcodebuild test -project ios/BluOpen.xcodeproj -scheme BluOpen \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+            -derivedDataPath build/tests -resultBundlePath build/ProtocolTests.xcresult \
+            CODE_SIGNING_ALLOWED=NO | tee "$RUNNER_TEMP/tests.log"
+      - name: Build unsigned iPhone app
+        run: |
+          set -o pipefail
+          xcodebuild build -project ios/BluOpen.xcodeproj -scheme BluOpen \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO | tee "$RUNNER_TEMP/build.log"
+      - name: Package BluOpen.ipa
+        run: |
+          mkdir -p build/package/Payload
+          ditto build/device/Build/Products/Release-iphoneos/BluOpen.app build/package/Payload/BluOpen.app
+          cd build/package
+          /usr/bin/zip -qr ../BluOpen.ipa Payload
+          cd ..
+          shasum -a 256 BluOpen.ipa > BluOpen.ipa.sha256
+          printf 'Unsigned IPA. Sign before installation. Commit: %s\n' "$GITHUB_SHA" > BUILD-INFO.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BluOpen-ipa
+          path: |
+            build/BluOpen.ipa
+            build/BluOpen.ipa.sha256
+            build/BUILD-INFO.txt
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-diagnostics
+          path: |
+            ${{ runner.temp }}/tests.log
+            ${{ runner.temp }}/build.log
+            build/ProtocolTests.xcresult
+          retention-days: 7

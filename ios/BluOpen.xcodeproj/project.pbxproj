@@ -1,0 +1,52 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  C8D56AA8525C75D8107B4F34 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Advertisement.swift"; sourceTree = "<group>"; };
+  7DC618ABB5EA326ACED5CFE9 = { isa = PBXBuildFile; fileRef = C8D56AA8525C75D8107B4F34; };
+  811308D806A24785AF062CF8 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BluetoothDoorController.swift"; sourceTree = "<group>"; };
+  F691F5770D87660FB6264449 = { isa = PBXBuildFile; fileRef = 811308D806A24785AF062CF8; };
+  AF7D1D4BBC5C290D1710712D = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BluOpenApp.swift"; sourceTree = "<group>"; };
+  E149D9DF33B1AEB9BADC8E18 = { isa = PBXBuildFile; fileRef = AF7D1D4BBC5C290D1710712D; };
+  EA155E4E3741B070F2D64C9A = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
+  448C0FEE5DDE656FDC3799D5 = { isa = PBXBuildFile; fileRef = EA155E4E3741B070F2D64C9A; };
+  88DAA2F9D1F4B579C35EF01E = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DoorProtocol.swift"; sourceTree = "<group>"; };
+  085CF45F9D1AAA7CD9A9D777 = { isa = PBXBuildFile; fileRef = 88DAA2F9D1F4B579C35EF01E; };
+  2AEB06D0BF1DCDDBF89C5BD3 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DoorSettings.swift"; sourceTree = "<group>"; };
+  CFF3F3C4846FC21092B1FF24 = { isa = PBXBuildFile; fileRef = 2AEB06D0BF1DCDDBF89C5BD3; };
+  6FC6F3CF5924E084DE372C87 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OpenDoorIntent.swift"; sourceTree = "<group>"; };
+  1B20B6D7357FBB4916B49FC1 = { isa = PBXBuildFile; fileRef = 6FC6F3CF5924E084DE372C87; };
+  170322A32F3C35B2C61576A5 = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+  176729331C828BA937FD9200 = { isa = PBXGroup; children = (C8D56AA8525C75D8107B4F34, 811308D806A24785AF062CF8, AF7D1D4BBC5C290D1710712D, EA155E4E3741B070F2D64C9A, 88DAA2F9D1F4B579C35EF01E, 2AEB06D0BF1DCDDBF89C5BD3, 6FC6F3CF5924E084DE372C87, 170322A32F3C35B2C61576A5); path = "BluOpen"; sourceTree = "<group>"; };
+  F4C887BACD694BD841649177 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (7DC618ABB5EA326ACED5CFE9, F691F5770D87660FB6264449, E149D9DF33B1AEB9BADC8E18, 448C0FEE5DDE656FDC3799D5, 085CF45F9D1AAA7CD9A9D777, CFF3F3C4846FC21092B1FF24, 1B20B6D7357FBB4916B49FC1); runOnlyForDeploymentPostprocessing = 0; };
+  DB322AB44852F388C164CC69 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  FE824F745D884465C2BAE88D = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  DBABB86CE037510CAB8DCB5F = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DoorProtocolTests.swift"; sourceTree = "<group>"; };
+  DC952FFD196C5A898039C3DB = { isa = PBXBuildFile; fileRef = DBABB86CE037510CAB8DCB5F; };
+  DA18310EE1D8EA19605BD373 = { isa = PBXGroup; children = (DBABB86CE037510CAB8DCB5F); path = "BluOpenTests"; sourceTree = "<group>"; };
+  A69B0E8CC1BF4F45DFDA2581 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (DC952FFD196C5A898039C3DB); runOnlyForDeploymentPostprocessing = 0; };
+  38E4A324E08B6297676AD277 = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  4B4357163B2196E212582D4A = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  763D774377779C412BB71F6F = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BluOpen.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+  00444E2C37DD529B70E931A2 = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "BluOpenTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+  0A3E27B8CA818264D75C8D81 = { isa = PBXGroup; children = (763D774377779C412BB71F6F, 00444E2C37DD529B70E931A2); name = "Products"; sourceTree = "<group>"; };
+  0D6E4079E36703EBD37C0072 = { isa = PBXGroup; children = (176729331C828BA937FD9200, DA18310EE1D8EA19605BD373, 0A3E27B8CA818264D75C8D81); sourceTree = "<group>"; };
+  73EBF6644258C120893E685D = { isa = XCBuildConfiguration; name = "Debug"; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; }; };
+  0B0C687DF8B6B8DC790B519C = { isa = XCBuildConfiguration; name = "Release"; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; };
+  AAB2723FF2C8E6D1C298C1E4 = { isa = XCConfigurationList; buildConfigurations = (73EBF6644258C120893E685D, 0B0C687DF8B6B8DC790B519C); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  B00CCDD09424E369308D67FA = { isa = XCBuildConfiguration; name = "Debug"; buildSettings = { CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; PRODUCT_NAME = "$(TARGET_NAME)"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = "com.bluopen.ios"; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "BluOpen/Info.plist"; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; }; };
+  1B104479E55E37CF8A63CBDF = { isa = XCBuildConfiguration; name = "Release"; buildSettings = { CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; PRODUCT_NAME = "$(TARGET_NAME)"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = "com.bluopen.ios"; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = "BluOpen/Info.plist"; MARKETING_VERSION = 1.0; CURRENT_PROJECT_VERSION = 1; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; };
+  952F4DF8105729797025EDD4 = { isa = XCConfigurationList; buildConfigurations = (B00CCDD09424E369308D67FA, 1B104479E55E37CF8A63CBDF); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AC44A5EE06496B21A17CA082 = { isa = PBXNativeTarget; buildConfigurationList = 952F4DF8105729797025EDD4; buildPhases = (F4C887BACD694BD841649177, DB322AB44852F388C164CC69, FE824F745D884465C2BAE88D); buildRules = (); dependencies = (); name = "BluOpen"; productName = "BluOpen"; productReference = 763D774377779C412BB71F6F; productType = "com.apple.product-type.application"; };
+  F168FCEC9242136A272F6D22 = { isa = PBXContainerItemProxy; containerPortal = 244210E48437B6556980A702; proxyType = 1; remoteGlobalIDString = AC44A5EE06496B21A17CA082; remoteInfo = "BluOpen"; };
+  B9E7EDFEA5781C84549BB689 = { isa = PBXTargetDependency; target = AC44A5EE06496B21A17CA082; targetProxy = F168FCEC9242136A272F6D22; };
+  DD3F495F7D6A5AA1C1769021 = { isa = XCBuildConfiguration; name = "Debug"; buildSettings = { CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; PRODUCT_NAME = "$(TARGET_NAME)"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = "com.bluopen.ios.tests"; GENERATE_INFOPLIST_FILE = YES; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BluOpen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BluOpen"; BUNDLE_LOADER = "$(TEST_HOST)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; }; };
+  E670BC2FFE794172EBC92AE3 = { isa = XCBuildConfiguration; name = "Release"; buildSettings = { CODE_SIGN_STYLE = Automatic; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; PRODUCT_NAME = "$(TARGET_NAME)"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; PRODUCT_BUNDLE_IDENTIFIER = "com.bluopen.ios.tests"; GENERATE_INFOPLIST_FILE = YES; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BluOpen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BluOpen"; BUNDLE_LOADER = "$(TEST_HOST)"; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; };
+  A314C661E13AE4B085126114 = { isa = XCConfigurationList; buildConfigurations = (DD3F495F7D6A5AA1C1769021, E670BC2FFE794172EBC92AE3); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  3A0C9CEF9D8F3BC090274361 = { isa = PBXNativeTarget; buildConfigurationList = A314C661E13AE4B085126114; buildPhases = (A69B0E8CC1BF4F45DFDA2581, 38E4A324E08B6297676AD277, 4B4357163B2196E212582D4A); buildRules = (); dependencies = (B9E7EDFEA5781C84549BB689); name = "BluOpenTests"; productName = "BluOpenTests"; productReference = 00444E2C37DD529B70E931A2; productType = "com.apple.product-type.bundle.unit-test"; };
+  244210E48437B6556980A702 = { isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = AAB2723FF2C8E6D1C298C1E4; compatibilityVersion = "Xcode 14.0"; developmentRegion = "zh-Hans"; hasScannedForEncodings = 0; knownRegions = ("zh-Hans", "en", "Base"); mainGroup = 0D6E4079E36703EBD37C0072; productRefGroup = 0A3E27B8CA818264D75C8D81; projectDirPath = ""; projectRoot = ""; targets = (AC44A5EE06496B21A17CA082, 3A0C9CEF9D8F3BC090274361); };
+ };
+ rootObject = 244210E48437B6556980A702;
+}

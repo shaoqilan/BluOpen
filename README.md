@@ -34,12 +34,12 @@
 - `app/src/main/java/com/oecommunity/accesscontrol/strategy/operate/h.java`：先订阅通知再发送，严格匹配 ASCII `AOPEN OK`；原始明文为单元 ID 小端 4 字节 + DID 8 字节 + 4 字节零。
 - `app/src/main/java/com/oecommunity/accesscontrol/c/a/a.java`：确认 `e()` 返回 UnitId，`f16835a` 为密钥索引，`f16836b` 为帧类型。参考 C# 代码把密钥索引和帧类型合并，不适用于所有广播。
 - `app/src/main/java/com/oecommunity/accesscontrol/b/e.java`：20 字节帧以及 A/B/C/E 广播解析；本工程 iOS 帧头使用 AA。
-- `app/src/main/java/com/oecommunity/lib/b/i.java`：索引截顶 240，GF(2^8) 乘 7 表派生 16 字节密钥，AES-128/ECB/NoPadding。
+- `app/src/main/java/com/oecommunity/lib/b/i.java`：索引截顶 240，从原 App 固定 256 字节表取 16 字节密钥，AES-128/ECB/NoPadding。已解析表内引用的 13 个混淆常量；整表 SHA-256 为 `ee0310f0dcb9c2e67967aad1aca2694f9248514a58c19b4a7142010eb1631da5`。参考 C# 使用的 GF(0x11B) 生成法与原表不符，不能直接套用。
 - `BleOpen/AccessControlGattClient.cs` 及一致性报告：服务 FB80、写入 FB83、对照通知 FB81 的差异。
 
 iOS 不提供 Android 的完整原始广播。本工程仅对 128 位 Service Data 重建 `0x21 + UUID 小端字节 + payload` 后解析，并做边界检查；其他广播显示设备并允许手填参数。C 类广播无法自动获得完整编号，必须手动配置。疑似门禁标记仅依据广播/名称，连接后仍需 FB80 服务和特征校验。
 
-开门总超时为 20 秒，发送后另等待最多 4 秒确认；不自动重发，避免丢失回包时重复触发。无响应写入成功仅代表指令已提交，只有收到 `AOPEN OK` 才返回成功；它表示门禁协议确认，物理门锁效果需现场核对。超时和失败会断开连接；并发点击或快捷指令不会产生重复事务。
+连接和服务发现阶段最多等待 20 秒，发送后另等待最多 4 秒确认；不自动重发，避免丢失回包时重复触发。无响应写入成功仅代表指令已提交，只有收到 `AOPEN OK` 才返回成功；它表示门禁协议确认，物理门锁效果需现场核对。超时和失败会断开连接；并发点击或快捷指令不会产生重复事务。
 
 ## 检查
 

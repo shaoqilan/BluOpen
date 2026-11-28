@@ -2,11 +2,6 @@ import Foundation
 import Security
 
 struct DoorSettings: Codable, Equatable {
-    var peripheralID = ""
-    var name = ""
-    var unitID = ""
-    var keyType = ""
-    var frameType = "41"
     var notifyUUID = "FB83"
 
     static func load() -> DoorSettings {
@@ -19,15 +14,10 @@ struct DoorSettings: Codable, Equatable {
         UserDefaults.standard.set(try JSONEncoder().encode(self), forKey: "door.settings")
     }
 
-    func makePacket(did: String) throws -> Data {
-        guard UUID(uuidString: peripheralID) != nil else {
-            throw DoorError.message("请先扫描并选择目标门禁")
+    func validate() throws {
+        guard ["FB83", "FB81"].contains(notifyUUID) else {
+            throw DoorError.message("请选择 FB83 或 FB81 通知特征值")
         }
-        guard let unit = Int32(unitID), let key = UInt8(keyType, radix: 16),
-              let frame = UInt8(frameType, radix: 16) else {
-            throw DoorError.message("请填写有效的单元 ID、密钥索引和帧类型（十六进制）")
-        }
-        return try DoorProtocol.packet(keyType: key, frameType: frame, unitID: unit, did: did)
     }
 }
 

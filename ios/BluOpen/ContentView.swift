@@ -11,11 +11,11 @@ struct ContentView: View {
             ScrollView {
                 VStack(spacing: 24) {
                     VStack(spacing: 12) {
-                        Text(controller.settings.name.isEmpty ? "选择你的门禁，轻触即可开门" : controller.settings.name)
+                        Text("自动扫描门禁，发现后立即开门")
                             .font(.subheadline).foregroundStyle(.secondary)
                         Button {
                             Task {
-                                do { try await controller.openDoor() }
+                                do { _ = try await controller.openDoor() }
                                 catch { controller.log(error.localizedDescription); errorMessage = error.localizedDescription }
                             }
                         } label: {
@@ -44,32 +44,27 @@ struct ContentView: View {
 
                     if !controller.devices.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("扫描结果 · 点击选择门禁").font(.headline)
+                            Text("扫描结果").font(.headline)
                             ForEach(controller.devices) { device in
-                                Button {
-                                    do { try controller.select(device); showSettings = true }
-                                    catch { errorMessage = error.localizedDescription }
-                                } label: {
-                                    HStack(alignment: .top) {
-                                        Image(systemName: device.candidate ? "door.left.hand.closed" : "antenna.radiowaves.left.and.right")
-                                        VStack(alignment: .leading, spacing: 4) {
-                                            Text(device.name).font(.subheadline.bold())
-                                            Text(device.candidate ? "疑似门禁 · \(device.rssi) dBm" : "BLE 设备 · \(device.rssi) dBm")
+                                HStack(alignment: .top) {
+                                    Image(systemName: device.candidate ? "door.left.hand.closed" : "antenna.radiowaves.left.and.right")
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(device.name).font(.subheadline.bold())
+                                        Text(device.candidate ? "疑似门禁 · \(device.rssi) dBm" : "BLE 设备 · \(device.rssi) dBm")
+                                            .font(.caption).foregroundStyle(.secondary)
+                                        Text(device.id.uuidString).font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
+                                        if let ad = device.advertisement {
+                                            Text("类型 \(String(format: "%02X", ad.frameType)) · 单元 \(ad.unitID.map(String.init) ?? "未知")")
                                                 .font(.caption).foregroundStyle(.secondary)
-                                            Text(device.id.uuidString).font(.system(size: 10, design: .monospaced)).foregroundStyle(.secondary)
-                                            if let ad = device.advertisement {
-                                                Text("类型 \(String(format: "%02X", ad.frameType)) · 单元 \(ad.unitID.map(String.init) ?? "未知")")
-                                                    .font(.caption).foregroundStyle(.secondary)
-                                            }
                                         }
-                                        Spacer(minLength: 0)
-                                        if controller.settings.peripheralID == device.id.uuidString {
-                                            Image(systemName: "checkmark.circle.fill")
+                                        if device.candidate {
+                                            Text(device.advertisement?.canOpen == true ? "广播参数完整，可自动开门" : "广播参数不完整，自动开门时跳过")
+                                                .font(.caption).foregroundStyle(.secondary)
                                         }
-                                    }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                                .buttonStyle(.plain).background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
-                                .disabled(controller.isOpening)
+                                    }
+                                    Spacer(minLength: 0)
+                                }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
                             }
                         }
                     }
@@ -120,23 +115,15 @@ struct DoorSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("目标设备") {
-                    Text(draft.name.isEmpty ? "请返回首页扫描并选择门禁" : draft.name)
-                    if !draft.peripheralID.isEmpty {
-                        Text(draft.peripheralID).font(.caption.monospaced()).textSelection(.enabled)
-                    }
-                }
                 Section {
-                    SecureField("DID（8 个 UTF-8 字节）", text: $did)
-                    TextField("单元 ID（十进制 Int32）", text: $draft.unitID)
-                    TextField("密钥索引 KeyType（如 01）", text: $draft.keyType)
-                    TextField("帧类型 FrameType（如 41）", text: $draft.frameType)
+                    TextField("DID（明文，8 个 UTF-8 字节）", text: $did)
+                        .privacySensitive()
                     Picker("通知特征值", selection: $draft.notifyUUID) {
                         Text("FB83 · 原 App").tag("FB83")
                         Text("FB81 · 参考程序").tag("FB81")
                     }
                 } header: { Text("开门参数") } footer: {
-                    Text("广播可解析时自动填写单元 ID、密钥索引和帧类型；请核对。DID 使用你已有的授权值，并保存在本机钥匙串。")
+                    Text("DID 在此明文显示，保存在本机钥匙串。单元 ID、密钥索引和帧类型从每台门禁的广播自动解析，无需选择目标设备。")
                 }
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
 
@@ -154,7 +141,8 @@ struct DoorSettingsView: View {
                     Button("保存") {
                         do {
                             guard !controller.isOpening else { throw DoorError.message("请等待本次开门结束") }
-                            _ = try draft.makePacket(did: did)
+                            guard did.utf8.count == 8 else { throw DoorError.message("DID 必须正好为 8 个 UTF-8 字节") }
+                            try draft.validate()
                             try CredentialStore.save(did)
                             try draft.save()
                             controller.settings = draft

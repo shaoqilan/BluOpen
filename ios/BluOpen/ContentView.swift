@@ -89,7 +89,7 @@ struct ContentView: View {
                 }.padding(20)
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("BluOpen")
+            .navigationTitle("蓝牙门禁")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button { showSettings = true } label: { Image(systemName: "gearshape") }
@@ -128,7 +128,7 @@ struct DoorSettingsView: View {
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
 
                 Section("快捷指令与自动化") {
-                    Text("保存后，在系统“快捷指令”中搜索 BluOpen 的“一键开门”动作，可添加至个人自动化、Siri 或操作按钮。")
+                    Text("保存后，在系统“快捷指令”中搜索“蓝牙门禁”的“一键开门”动作，可添加至个人自动化、Siri 或操作按钮。")
                     Text("当前动作会打开 App 完成扫描和连接；请先解锁 iPhone。首次使用需要在 App 内允许蓝牙权限。")
                         .font(.footnote).foregroundStyle(.secondary)
                 }

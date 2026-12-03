@@ -60,7 +60,10 @@ def walk(group_id, path):
             walk(child_id, path)
         elif child.get('sourceTree') != 'BUILT_PRODUCTS_DIR':
             file = path / child['path']
-            assert file.is_file(), f'Missing source: {file}'
+            if child.get('lastKnownFileType') == 'folder.assetcatalog':
+                assert file.is_dir(), f'Missing asset catalog: {file}'
+            else:
+                assert file.is_file(), f'Missing source: {file}'
             if file.suffix == '.swift': sources.add(child_id)
 
 

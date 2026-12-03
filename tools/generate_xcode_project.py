@@ -41,6 +41,7 @@ def configurations(name, settings):
 
 def source_group(folder):
     children, builds = [], []
+    resource_builds = []
     for file in sorted((ROOT / folder).glob("*.swift")):
         ref = add(str(file.relative_to(ROOT)), "PBXFileReference", lastKnownFileType="sourcecode.swift",
                   path=quote(file.name), sourceTree=quote("<group>"))
@@ -49,13 +50,17 @@ def source_group(folder):
     if folder == "BluOpen":
         children.append(add("Info", "PBXFileReference", lastKnownFileType="text.plist.xml",
                             path=quote("Info.plist"), sourceTree=quote("<group>")))
+        assets = add("Assets", "PBXFileReference", lastKnownFileType="folder.assetcatalog",
+                     path=quote("Assets.xcassets"), sourceTree=quote("<group>"))
+        children.append(assets)
+        resource_builds.append(add("build/Assets", "PBXBuildFile", fileRef=assets))
     group = add(folder + "Group", "PBXGroup", children=array(children), path=quote(folder), sourceTree=quote("<group>"))
     sources = add(folder + "Sources", "PBXSourcesBuildPhase", buildActionMask="2147483647",
                   files=array(builds), runOnlyForDeploymentPostprocessing="0")
     frameworks = add(folder + "Frameworks", "PBXFrameworksBuildPhase", buildActionMask="2147483647",
                      files="()", runOnlyForDeploymentPostprocessing="0")
     resources = add(folder + "Resources", "PBXResourcesBuildPhase", buildActionMask="2147483647",
-                    files="()", runOnlyForDeploymentPostprocessing="0")
+                    files=array(resource_builds), runOnlyForDeploymentPostprocessing="0")
     return group, [sources, frameworks, resources]
 
 
@@ -75,7 +80,8 @@ common = {"CODE_SIGN_STYLE": "Automatic", "TARGETED_DEVICE_FAMILY": quote("1"),
           "PRODUCT_NAME": quote("$(TARGET_NAME)"), "LD_RUNPATH_SEARCH_PATHS": quote("$(inherited) @executable_path/Frameworks")}
 app_configs = configurations("app", common | {
     "PRODUCT_BUNDLE_IDENTIFIER": quote("com.bluopen.ios"), "GENERATE_INFOPLIST_FILE": "NO",
-    "INFOPLIST_FILE": quote("BluOpen/Info.plist"), "MARKETING_VERSION": "1.0", "CURRENT_PROJECT_VERSION": "1"})
+    "INFOPLIST_FILE": quote("BluOpen/Info.plist"), "MARKETING_VERSION": "1.0", "CURRENT_PROJECT_VERSION": "1",
+    "ASSETCATALOG_COMPILER_APPICON_NAME": quote("AppIcon")})
 app_target = add("appTarget", "PBXNativeTarget", buildConfigurationList=app_configs,
                  buildPhases=array(app_phases), buildRules="()", dependencies="()", name=quote("BluOpen"),
                  productName=quote("BluOpen"), productReference=app_product, productType=quote("com.apple.product-type.application"))
